@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAM Yogalates | جام یوگالاتس • استودیو پیلاتس و یوگا</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topin">
+<div class="logo">🪷</div>
+<div class="brand"><b><span dir="ltr">JAM Yogalates</span> 🪷</b><span>استودیو پیلاتس و یوگا • مربی: مریم جام</span></div>
+<div class="sp"></div>
+<select id="athleteSelect" class="sel" title="ورزشکار فعال"></select>
+<div class="rolebox" id="rolebox">
+<button data-role="coach" class="on">👩‍🏫 مریم جام (مربی)</button>
+<button data-role="athlete">🏃 ورزشکار</button>
+</div>
+</div></header>
+<div class="wrap">
+<div class="hero">
+<div>
+<h1><span dir="ltr">JAM Yogalates</span> 🪷 خودکار و بدون دردسر</h1>
+<p>فقط مشخصات شاگرد را یک‌بار وارد کن؛ اضافه و کمبود وزن، کالری، برنامه اختصاصی یوگالاتس (ترکیب پیلاتس و یوگا)، رژیم، حضوروغیاب و شهریه خودشان حساب و ساخته می‌شوند. زیر نظر مریم جام.</p>
+<div class="cta">
+<button class="btn p" onclick="go('athletes')">➕ ثبت ورزشکار جدید</button>
+<button class="btn d" onclick="go('timers')">⏱️ شروع تایمر تمرین</button>
+<button class="btn d" onclick="go('attendance')">📋 حضوروغیاب امروز</button>
+</div>
+<div class="statrow" id="heroStats"></div>
+</div>
+<div class="card" style="margin:0;background:rgba(0,0,0,.25)">
+<h2 style="color:#fff">⚡ خودکارسازی‌ها فعال</h2>
+<p class="sub" style="color:#DCFCE7">بدون نیاز به هیچ کاری:</p>
+<div style="font-size:13px;line-height:2.1">✅ محاسبه BMI و وزن ایده‌آل<br>✅ کالری و درشت‌مغذی‌ها<br>✅ ساخت برنامه تمرین و رژیم<br>✅ یادآوری استراحت با صدا<br>✅ گزارش شهریه و بدهکاران</div>
+</div>
+</div>
+<nav class="tabs" id="tabs">
+<button data-p="dash" class="on">🏠 داشبورد</button>
+<button data-p="athletes">👤 ورزشکاران</button>
+<button data-p="body">📏 سایز و اهداف</button>
+<button data-p="programs">📝 تمرین و رژیم</button>
+<button data-p="timers">⏱️ تایمرها</button>
+<button data-p="moves">🎬 حرکات</button>
+<button data-p="attendance">📋 حضوروغیاب</button>
+<button data-p="tuition">💳 شهریه</button>
+</nav>
+<!-- DASH -->
+<section class="card page" id="pg-dash">
+<div class="between"><div><h2>داشبورد <span id="dashName"></span></h2><p class="sub">نمای زنده وضعیت ورزشکار فعال — همه اعداد خودکار حساب می‌شوند</p></div>
+<button class="btn g sm" onclick="autoAll()">✨ ساخت خودکار برنامه‌ها</button></div>
+<div class="kpi" id="dashKpi"></div>
+<div class="grid2" style="margin-top:12px">
+<div><h3 style="font-size:14px;margin:0 0 8px">📈 روند وزن</h3><table id="weightTable"></table></div>
+<div><h3 style="font-size:14px;margin:0 0 8px">📏 آخرین سایزها (سانتی‌متر)</h3><table id="sizeTable"></table></div>
+</div>
+<hr><div class="grid2">
+<div><h3 style="font-size:14px">🎯 هدف فعلی</h3><p id="goalBox" style="font-size:13.5px"></p></div>
+<div><h3 style="font-size:14px">🍽️ خلاصه رژیم امروز</h3><p id="dietBox" style="font-size:13.5px"></p></div>
+</div>
+</section>
+<!-- ATHLETES -->
+<section class="card page" id="pg-athletes" hidden>
+<h2>۱ + ۲ — ثبت مشخصات و رشته ورزشی</h2>
+<p class="sub">قد، وزن، سن، داروها، سابقه ورزشی و بیماری، رژیم فعلی و مشکلات پزشکی + رشته‌ای که تاکنون کار کرده</p>
+<div class="grid2">
+<div>
+<div class="grid2">
+<div class="frow"><label class="f">نام و نام خانوادگی *</label><input id="f_name" placeholder="مثلاً علی رضایی"></div>
+<div class="frow"><label class="f">شماره تماس</label><input id="f_phone" placeholder="0912..."></div>
+</div>
+<div class="grid4">
+<div class="frow"><label class="f">سن</label><input id="f_age" type="number" value="25"></div>
+<div class="frow"><label class="f">جنسیت</label><select id="f_gender"><option value="male">مرد</option><option value="female">زن</option></select></div>
+<div class="frow"><label class="f">قد (سانتی‌متر)</label><input id="f_height" type="number" value="178"></div>
+<div class="frow"><label class="f">وزن (کیلوگرم)</label><input id="f_weight" type="number" value="82"></div>
+</div>
+<div class="frow"><label class="f">رشته ورزشی تاکنون *</label><select id="f_sport">
+<option selected>یوگالاتس</option><option>پیلاتس</option><option>بدنسازی</option><option>فیتنس</option><option>پاورلیفتینگ</option><option>کراس‌فیت</option><option>فوتبال</option><option>والیبال</option><option>بسکتبال</option><option>رزمی / بوکس</option><option>شنا</option><option>دو و میدانی</option><option>یوگا</option><option>کوهنوردی</option>
+</select></div>
+<div class="frow"><label class="f">سابقه ورزشی</label><input id="f_hist" placeholder="مثلاً ۲ سال بدنسازی، ۶ ماه شنا"></div>
+<div class="grid2">
+<div class="frow"><label class="f">داروهای مصرفی</label><input id="f_drugs" placeholder="اگر ندارد خالی بگذار"></div>
+<div class="frow"><label class="f">سابقه بیماری</label><input id="f_disease" placeholder="مثلاً فشار خون، دیابت..."></div>
+</div>
+<div class="grid2">
+<div class="frow"><label class="f">رژیم غذایی جاری</label><input id="f_diet" placeholder="مثلاً معمولی، پرپروتئین..."></div>
+<div class="frow"><label class="f">مشکلات پزشکی / آسیب</label><input id="f_medical" placeholder="مثلاً زانو، کمر..."></div>
+</div>
+<div class="flex"><button class="btn g" onclick="saveAthlete()">💾 ذخیره ورزشکار</button><button class="btn d" onclick="resetForm()">پاک کردن فرم</button></div>
+<p class="note">با ذخیره، وزن ایده‌آل، BMI، کالری و برنامه‌ها خودکار ساخته می‌شود.</p>
+</div>
+<div>
+<h3 style="font-size:14px;margin-top:0">لیست ورزشکاران (<span id="athCount"></span>)</h3>
+<div class="ath" id="athList" style="grid-template-columns:1fr"></div>
+</div>
+</div>
+</section>
+<!-- BODY -->
+<section class="card page" id="pg-body" hidden>
+<h2>۳ + ۴ + ۵ — سایز اندام، اهداف و محاسبه وزن</h2>
+<p class="sub">سایزها را به سانتی‌متر وارد کن؛ اضافه / کمبود وزن نسبت به وزن ایده‌آل خودکار حساب می‌شود</p>
+<div class="grid2">
+<div>
+<h3 style="font-size:14px">📏 سایز بخش‌های بدن (سانتی‌متر)</h3>
+<div class="grid3">
+<div class="frow"><label class="f">گردن</label><input id="s_neck" type="number" placeholder="38"></div>
+<div class="frow"><label class="f">سینه</label><input id="s_chest" type="number" placeholder="102"></div>
+<div class="frow"><label class="f">کمر</label><input id="s_waist" type="number" placeholder="86"></div>
+<div class="frow"><label class="f">باسن</label><input id="s_hip" type="number" placeholder="100"></div>
+<div class="frow"><label class="f">بازو</label><input id="s_arm" type="number" placeholder="36"></div>
+<div class="frow"><label class="f">ران</label><input id="s_thigh" type="number" placeholder="58"></div>
+</div>
+<button class="btn g sm" onclick="saveSizes()">💾 ثبت سایزها</button>
+<hr>
+<h3 style="font-size:14px">🎯 اهداف و زمان‌بندی</h3>
+<div class="grid2">
+<div class="frow"><label class="f">نوع هدف</label><select id="g_type"><option value="cut">کاهش وزن و چربی‌سوزی</option><option value="bulk">افزایش حجم و عضله</option><option value="power">قدرت</option><option value="fit">آمادگی عمومی و سلامتی</option></select></div>
+<div class="frow"><label class="f">وزن هدف (کیلو)</label><input id="g_weight" type="number" value="75"></div>
+</div>
+<div class="grid2">
+<div class="frow"><label class="f">مهلت (تاریخ)</label><input id="g_date" type="date"></div>
+<div class="frow"><label class="f">توضیح هدف</label><input id="g_note" placeholder="مثلاً ۷ کیلو کاهش تا عید"></div>
+</div>
+<button class="btn g sm" onclick="saveGoal()">🎯 ثبت هدف</button>
+</div>
+<div>
+<h3 style="font-size:14px;margin-top:0">⚖️ محاسبه خودکار اضافه / کمبود وزن</h3>
+<div class="kpi" style="grid-template-columns:1fr 1fr" id="calcBox"></div>
+<div style="margin-top:12px"><table id="calcTable"></table></div>
+<p class="note">فرمول: وزن ایده‌آل = ۲۲ × (قد به متر)² — محدوده سالم BMI بین ۱۸.۵ تا ۲۴.۹ است. کالری پایه با فرمول میفلین حساب می‌شود.</p>
+</div>
+</div>
+</section>
+<!-- PROGRAMS -->
+<section class="card page" id="pg-programs" hidden>
+<div class="between"><div><h2>۶ + ۷ — برنامه تمرینی و رژیم غذایی (خودکار)</h2><p class="sub">اختصاصی یوگالاتس — ترکیب پیلاتس و یوگا، بر اساس هدف و سابقه، زیر نظر مریم جام</p></div>
+<div class="flex"><button class="btn g sm" onclick="autoAll()">🔄 بازسازی خودکار</button><button class="btn d sm" onclick="printPrograms()">🖨️ چاپ</button></div></div>
+<div class="grid2">
+<div><h3 style="font-size:14px">🪷 برنامه تمرینی هفتگی یوگالاتس</h3><table id="workTable"></table></div>
+<div><h3 style="font-size:14px">🍽️ برنامه رژیم + کالری</h3><div id="dietCards"></div><table id="dietTable" style="margin-top:10px"></table></div>
+</div>
+</section>
+<!-- TIMERS -->
+<section class="card page" id="pg-timers" hidden>
+<h2>۸ + ۹ — تایمر حرکات و استراحت</h2>
+<p class="sub">زمان حرکت و استراحت را بزن و شروع کن؛ پایان هر کدام با صدا اعلام می‌شود</p>
+<div class="timers">
+<div class="timer" style="border-color:rgba(34,197,94,.4)">
+<div class="lbl">🏃 تایمر حرکت</div><div class="big" id="t1show">00:45</div>
+<div class="preset"><button onclick="setT(1,30)">۳۰ث</button><button onclick="setT(1,45)">۴۵ث</button><button onclick="setT(1,60)">۱د</button><button onclick="setT(1,90)">۱:۳۰</button></div>
+<div class="flex" style="justify-content:center"><label class="f">ثانیه:</label><input id="t1in" type="number" value="45" style="width:90px"></div>
+<div class="tbtns"><button class="btn g sm" onclick="startT(1)">▶ شروع</button><button class="btn d sm" onclick="pauseT(1)">⏸ مکث</button><button class="btn red sm" onclick="resetT(1)">↺ ریست</button></div>
+<div class="prog" style="margin-top:10px"><i id="t1bar" style="width:0%"></i></div>
+</div>
+<div class="timer" style="border-color:rgba(245,158,11,.5)">
+<div class="lbl">☕ تایمر استراحت</div><div class="big" id="t2show">01:00</div>
+<div class="preset"><button onclick="setT(2,30)">۳۰ث</button><button onclick="setT(2,60)">۱د</button><button onclick="setT(2,90)">۱:۳۰</button><button onclick="setT(2,120)">۲د</button></div>
+<div class="flex" style="justify-content:center"><label class="f">ثانیه:</label><input id="t2in" type="number" value="60" style="width:90px"></div>
+<div class="tbtns"><button class="btn amber sm" onclick="startT(2)">▶ شروع</button><button class="btn d sm" onclick="pauseT(2)">⏸ مکث</button><button class="btn red sm" onclick="resetT(2)">↺ ریست</button></div>
+<div class="prog" style="margin-top:10px"><i id="t2bar" style="width:0%;background:linear-gradient(90deg,#F59E0B,#FDE68A)"></i></div>
+</div>
+</div>
+<p class="note">💡 روش پیشنهادی: حرکت ۴۵ ثانیه → استراحت ۳۰ ثانیه → ۳ ست. دکمه شروع استراحت را می‌توانی هم‌زمان با پایان حرکت بزنی.</p>
+</section>
+<!-- MOVES -->
+<section class="card page" id="pg-moves" hidden>
+<h2>۱۰ — آموزش تصویری حرکات یوگالاتس 🪷</h2>
+<p class="sub">هر کارت یک انیمیشن زنده از حرکت اصولی پیلاتس و یوگا است — روی «شروع تایمر این حرکت» بزن تا مستقیم به تایمر وصل شود</p>
+<div class="exgrid" id="exGrid"></div>
+</section>
+<!-- ATT -->
+<section class="card page" id="pg-attendance" hidden>
+<div id="attBody"></div>
+</section>
+<!-- TUITION -->
+<section class="card page" id="pg-tuition" hidden>
+<div id="tuiBody"></div>
+</section>
+</div>
+<footer><span dir="ltr">JAM Yogalates</span> • استودیو پیلاتس و یوگای مریم جام • اطلاعات روی همین دستگاه ذخیره می‌شود (بدون اینترنت هم کار می‌کند) 🪷</footer>
+<script src="app.js"></script>
+</body>
+</html>
